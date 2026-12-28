@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LYZORA-AI | Creator Toolkit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+    <h2 class="logo">▶ LYZORA-AI</h2>
+    <p class="side-label">CREATOR WORKSPACE</p>
+
+    <button class="nav-link active" data-page="dashboard">🏠 Dashboard</button>
+    <button class="nav-link" data-page="analyzer">🔗 Channel Checker</button>
+    <button class="nav-link" data-page="studio">🎬 Content Studio</button>
+    <button class="nav-link" data-page="seo">🔍 SEO Assistant</button>
+    <button class="nav-link" data-page="hashtags">#️⃣ Hashtag Generator</button>
+    <button class="nav-link" data-page="tracker">📈 Growth Notes</button>
+    <button class="nav-link" data-page="library">💾 Saved Ideas</button>
+    <button class="nav-link" data-page="about">ℹ️ About</button>
+    <button class="nav-link" data-page="help">❓ Help</button>
+
+    <div class="sidebar-bottom">
+        <button id="themeButton" class="theme-button">☀ Change Theme</button>
+        <p>FREE CREATOR TOOLKIT</p>
+    </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <p class="eyebrow">YOUR CREATOR WORKSPACE</p>
+        <h1 id="pageTitle">Dashboard</h1>
+    </div>
+    <span class="version">FREE TO USE</span>
+</header>
+
+<section id="dashboard" class="page active-page">
+    <div class="welcome">
+        <p class="eyebrow">WELCOME TO LYZORA-AI</p>
+        <h2>Grow your channel, one video at a time. 🚀</h2>
+        <p>Your free workspace for YouTube planning, ideas and creator tools.</p>
+        <button class="primary-button" data-go="studio">Open Content Studio →</button>
+    </div>
+
+    <h3>📊 Your Workspace</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span>🔗 Channel</span>
+            <strong id="dashChannelStatus">Not added</strong>
+        </div>
+        <div class="stat-card">
+            <span>📡 Live statistics</span>
+            <strong>Not connected</strong>
+        </div>
+        <div class="stat-card">
+            <span>🧰 Creator tools</span>
+            <strong>5</strong>
+        </div>
+        <div class="stat-card">
+            <span>💾 Saved items</span>
+            <strong id="dashSavedCount">0</strong>
+        </div>
+    </div>
+
+    <p class="muted">Channel statistics are not fetched by this version. We will not show invented subscriber, view or upload numbers.</p>
+
+    <h3>⚡ Quick Access</h3>
+    <div class="quick-grid">
+        <button class="quick-card" data-go="analyzer">🔗<strong>Channel Checker</strong><span>Check and open your channel link</span></button>
+        <button class="quick-card" data-go="studio">💡<strong>Content Studio</strong><span>Generate ideas, titles and descriptions</span></button>
+        <button class="quick-card" data-go="hashtags">#️⃣<strong>Hashtag Generator</strong><span>Create topic-based hashtags</span></button>
+        <button class="quick-card" data-go="library">💾<strong>Saved Ideas</strong><span>Keep your favourite content</span></button>
+    </div>
+</section>
+
+<section id="analyzer" class="page">
+    <h2>🔗 YouTube Channel Checker</h2>
+    <p>Enter your channel URL to check its format and open the official YouTube page.</p>
+
+    <div class="tool-card">
+        <label for="channelLink">YouTube Channel URL</label>
+        <input id="channelLink" type="url" placeholder="https://www.youtube.com/@YourChannel">
+
+        <button id="checkChannelButton" class="primary-button">Check Channel Link</button>
+
+        <div id="channelResult" class="result-box">Your channel link result will appear here.</div>
+
+        <div class="button-row">
+            <button id="openChannelButton" class="secondary-button hidden">↗ Open YouTube Channel</button>
+            <button id="copyChannelButton" class="secondary-button hidden">📋 Copy Channel Link</button>
+        </div>
+    </div>
+
+    <div class="tool-card">
+        <h3>Why don't I see subscriber or view counts?</h3>
+        <p>This version does not connect to YouTube's data service. A channel URL by itself does not provide reliable access to channel statistics. Live subscriber counts, total views and upload counts are therefore not displayed.</p>
+    </div>
+</section>
+
+<section id="studio" class="page">
+    <h2>🎬 Content Studio</h2>
+    <p>Plan your next YouTube video.</p>
+
+    <div class="tool-card">
+        <h3>💡 Video Idea Generator</h3>
+        <label for="ideaCategory">Select Category</label>
+        <select id="ideaCategory">
+            <option>Gaming</option>
+            <option>Technology</option>
+            <option>Education</option>
+            <option>Entertainment</option>
+            <option>Vlogs</option>
+            <option>Lifestyle</option>
+            <option>Music</option>
+        </select>
+        <button id="ideaButton" class="primary-button">✨ Generate Video Ideas</button>
+        <div id="ideaResult" class="result-box">Your ideas will appear here...</div>
+        <button id="saveIdeaButton" class="secondary-button hidden">💾 Save Video Ideas</button>
+    </div>
+
+    <div class="tool-card">
+        <h3>🎯 Title Generator</h3>
+        <label for="titleTopic">Enter Video Topic</label>
+        <input id="titleTopic" type="text" placeholder="Enter your video topic">
+        <button id="titleButton" class="primary-button">Generate Titles</button>
+        <div id="titleResult" class="result-box">Your titles will appear here...</div>
+        <div class="button-row">
+            <button id="copyTitleButton" class="secondary-button hidden">📋 Copy Titles</button>
+            <button id="saveTitleButton" class="secondary-button hidden">⭐ Save Favourite Titles</button>
+        </div>
+    </div>
+
+    <div class="tool-card">
+        <h3>📝 Description Generator</h3>
+        <label for="descriptionTopic">Enter Video Topic</label>
+        <input id="descriptionTopic" type="text" placeholder="Enter your video topic">
+        <button id="descriptionButton" class="primary-button">Generate Description</button>
+        <div id="descriptionResult" class="result-box">Your description will appear here...</div>
+        <button id="copyDescriptionButton" class="secondary-button hidden">📋 Copy Description</button>
+    </div>
+</section>
+
+<section id="seo" class="page">
+    <h2>🔍 SEO Assistant</h2>
+    <p>Review video title length and discover topic-based keyword ideas.</p>
+
+    <div class="tool-card">
+        <h3>📏 Title Length Checker</h3>
+        <label for="seoTitle">Enter Video Title</label>
+        <input id="seoTitle" type="text" placeholder="Enter your video title">
+        <button id="checkTitleButton" class="primary-button">Check Title</button>
+        <div id="titleCheckResult" class="result-box">Your result will appear here...</div>
+    </div>
+
+    <div class="tool-card">
+        <h3>🔑 Keyword Suggestions</h3>
+        <label for="seoTopic">Enter Video Topic</label>
+        <input id="seoTopic" type="text" placeholder="Enter your topic">
+        <button id="keywordButton" class="primary-button">Generate Keywords</button>
+        <div id="keywordResult" class="result-box">Your keywords will appear here...</div>
+    </div>
+</section>
+
+<section id="hashtags" class="page">
+    <h2>#️⃣ YouTube Hashtag Generator</h2>
+    <p>Generate hashtag ideas related to your video topic.</p>
+
+    <div class="tool-card">
+        <h3>🎯 Create Your Hashtags</h3>
+
+        <label for="hashtagTopic">Video Topic</label>
+        <input id="hashtagTopic" type="text" placeholder="Enter your video topic">
+
+        <label for="hashtagCategory">Choose Category</label>
+        <select id="hashtagCategory">
+            <option>Gaming</option>
+            <option>Technology</option>
+            <option>Education</option>
+            <option>Entertainment</option>
+            <option>Vlogs</option>
+            <option>Lifestyle</option>
+            <option>Music</option>
+            <option>General</option>
+        </select>
+
+        <button id="hashtagButton" class="primary-button">#️⃣ Generate Hashtags</button>
+        <div id="hashtagResult" class="result-box">Your hashtags will appear here...</div>
+        <button id="copyHashtagButton" class="secondary-button hidden">📋 Copy All Hashtags</button>
+    </div>
+
+    <div class="tool-card">
+        <h3>💡 Hashtag Tips</h3>
+        <p>🎯 Choose hashtags that match your video.</p>
+        <p>🔍 Mix specific and broad topic hashtags.</p>
+        <p>🚫 Avoid unrelated hashtags.</p>
+        <p>📌 Hashtags are suggestions, not a guarantee of more views.</p>
+    </div>
+</section>
+
+<section id="tracker" class="page">
+    <h2>📈 Growth Notes</h2>
+    <p>Keep personal notes about your creator goals and progress.</p>
+
+    <div class="tool-card">
+        <label for="growthNote">Write a progress note</label>
+        <textarea id="growthNote" placeholder="Write your progress here..."></textarea>
+        <button id="addGrowthNoteButton" class="primary-button">Save Note</button>
+    </div>
+
+    <div class="tool-card">
+        <h3>🗓️ Your Saved Notes</h3>
+        <div id="growthHistory">No notes saved yet.</div>
+        <button id="clearHistoryButton" class="secondary-button">🗑 Clear All Notes</button>
+    </div>
+</section>
+
+<section id="library" class="page">
+    <h2>💾 Saved Ideas Library</h2>
+    <p>Your saved video ideas and favourite titles.</p>
+
+    <div class="tool-card">
+        <h3>⭐ My Saved Ideas</h3>
+        <div id="savedIdeasList">No saved ideas yet.</div>
+        <button id="clearSavedIdeasButton" class="secondary-button">🗑 Clear All Saved Ideas</button>
+    </div>
+</section>
+
+<section id="about" class="page">
+    <h2>ℹ️ About LYZORA-AI</h2>
+    <div class="tool-card">
+        <h3>A simple, free workspace for creators.</h3>
+        <h3>What this website does</h3>
+        <p>LYZORA-AI helps creators brainstorm video ideas, draft titles and descriptions, check title length, and create hashtag suggestions.</p>
+        <p>It is an independent creator toolkit and is not affiliated with or endorsed by YouTube.</p>
+
+        <h3>What it does not do</h3>
+        <p>This version does not fetch live YouTube analytics, guarantee video performance, or use an AI service. Generators use built-in templates and suggestions.</p>
+    </div>
+</section>
+
+<section id="help" class="page">
+    <h2>❓ Help & Privacy</h2>
+    <div class="tool-card">
+        <h3>How to use the tools</h3>
+        <p>1. Open Content Studio and enter a topic or choose a category.</p>
+        <p>2. Generate ideas, titles or a description.</p>
+        <p>3. Use the copy buttons or save useful ideas to your library.</p>
+        <p>4. Use the Channel Checker to validate a channel link and open it on YouTube.</p>
+
+        <h3>Privacy</h3>
+        <p>Your saved ideas, notes and theme preference are stored in this browser using local storage. This version does not send those items to a LYZORA-AI server. Clearing this browser's site data may erase them.</p>
+    </div>
+</section>
+
+<footer>
+    <p>LYZORA-AI — Free creator toolkit.</p>
+    <p>Independent project. Not affiliated with YouTube. Suggestions are not official YouTube analytics.</p>
+</footer>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
